@@ -1,0 +1,45 @@
+.DS_Store
+BuildData/
+DerivedData/
+SourcePackages/
+*.xcuserstate
+**/xcuserdata/
+*.xcuserdatad/
+*.moved-aside
+*.xccheckout
+*.xcscmblueprint
+
+# Secrets
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+.secret.local
+**/GoogleService-Info.plist
+*.p8
+*.p12
+*.pem
+*.key
+*.mobileprovision
+*.keystore
+*.jks
+service-account*.json
+*credentials*.json
+functions/.runtimeconfig.json
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*~
+*.orig
+*.rej
+
+# Tool caches
+.firebase/
+.wrangler/
+functions/node_modules/
+firebase-debug.log
+firestore-debug.log
+ui-debug.log

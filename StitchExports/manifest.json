@@ -1,0 +1,141 @@
+{
+  "project_title": "macOS to iOS Chatbot Redesign",
+  "project_id": "16080122853406029928",
+  "screens": [
+    {
+      "name": "Splash Screen",
+      "screen_id": "100e9d4b77aa4707af700619f8c07386",
+      "directory": "splash-screen",
+      "image_size": {
+        "width": 706,
+        "height": 1600
+      }
+    },
+    {
+      "name": "Onboarding Step 1 - Welcome",
+      "screen_id": "3cce9e933fa445cabb2ca8e3789933db",
+      "directory": "onboarding-1-welcome",
+      "image_size": {
+        "width": 706,
+        "height": 1600
+      }
+    },
+    {
+      "name": "Onboarding Step 4 - Sync & Start",
+      "screen_id": "1e295a992343419ea73839c56419d2a8",
+      "directory": "onboarding-4-sync-start",
+      "image_size": {
+        "width": 706,
+        "height": 1600
+      }
+    },
+    {
+      "name": "Onboarding Step 2 - What Do You Need",
+      "screen_id": "d126f7f8c05047ac8968326ab2b0bba5",
+      "directory": "onboarding-2-what-do-you-need",
+      "image_size": {
+        "width": 706,
+        "height": 1600
+      }
+    },
+    {
+      "name": "Onboarding Step 3 - Choose Your Tools",
+      "screen_id": "e03610b01822420dae56098b7815087e",
+      "directory": "onboarding-3-choose-your-tools",
+      "image_size": {
+        "width": 706,
+        "height": 1600
+      }
+    },
+    {
+      "name": "PDF Scanner",
+      "screen_id": "e1bc475d0ff64c02be8b55e98d158a47",
+      "directory": "pdf-scanner",
+      "image_size": {
+        "width": 686,
+        "height": 1600
+      }
+    },
+    {
+      "name": "Chat Conversation",
+      "screen_id": "d5bf08adb36943c890f5ecc8cc54ce18",
+      "directory": "chat-conversation",
+      "image_size": {
+        "width": 522,
+        "height": 1600
+      }
+    },
+    {
+      "name": "PDF Questions",
+      "screen_id": "92ee970956ed444b89241277a432aa45",
+      "directory": "pdf-questions",
+      "image_size": {
+        "width": 589,
+        "height": 1600
+      }
+    },
+    {
+      "name": "Saved History",
+      "screen_id": "b61670ea972b4b72b7f6f8fe006dcf34",
+      "directory": "saved-history",
+      "image_size": {
+        "width": 706,
+        "height": 1600
+      }
+    },
+    {
+      "name": "Chat Home",
+      "screen_id": "41c99a1d6c6b4d8ab01e5afc7f953efb",
+      "directory": "chat-home",
+      "image_size": {
+        "width": 557,
+        "height": 1600
+      }
+    },
+    {
+      "name": "Coin Scanner",
+      "screen_id": "2972881c3aac4085b07415bcb3475ecf",
+      "directory": "coin-scanner",
+      "image_size": {
+        "width": 467,
+        "height": 1600
+      }
+    },
+    {
+      "name": "Coin Details",
+      "screen_id": "ea08a38129234dc28de65852d41112ad",
+      "directory": "coin-details",
+      "image_size": {
+        "width": 509,
+        "height": 1600
+      }
+    },
+    {
+      "name": "Tools Hub",
+      "screen_id": "2033cdc916d7488fb7f603dc15e8385c",
+      "directory": "tools-hub",
+      "image_size": {
+        "width": 499,
+        "height": 1600
+      }
+    },
+    {
+      "name": "Settings",
+      "screen_id": "8a7cb35dcf6f4270b845ea06f00fbdf1",
+      "directory": "settings",
+      "image_size": {
+        "width": 408,
+        "height": 1600
+      }
+    },
+    {
+      "name": "Pro Subscription",
+      "screen_id": "050e4accb60c459d81e029b87eac5f1a",
+      "directory": "pro-subscription",
+      "image_size": {
+        "width": 484,
+        "height": 1600
+      }
+    }
+  ]
+}

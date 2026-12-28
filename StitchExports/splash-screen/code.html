@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
+<title>AI Chatbot Ask - Launch</title>
+<!-- Tailwind CSS v3 with plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: Plus Jakarta Sans -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            primary: '#5b42f3',
+            'primary-dark': '#421ddb',
+            'surface-bright': '#f9f9ff',
+            'on-surface': '#141b2b',
+            'on-surface-variant': '#64748b'
+          }
+        }
+      }
+    }
+  </script>
+<!-- BEGIN: Custom Styles & Keyframes -->
+<style>
+    body {
+      background-color: #f1f3f9;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    /* Ambient atmospheric background glows */
+    .glow-aura-top {
+      position: absolute;
+      top: -100px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 480px;
+      height: 480px;
+      background: radial-gradient(circle, rgba(206, 194, 255, 0.45) 0%, rgba(240, 235, 255, 0.18) 55%, transparent 75%);
+      filter: blur(65px);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .glow-aura-center {
+      position: absolute;
+      top: 36%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 340px;
+      height: 340px;
+      background: radial-gradient(circle, rgba(144, 98, 248, 0.22) 0%, rgba(230, 222, 255, 0.1) 60%, transparent 80%);
+      filter: blur(48px);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .glow-aura-bottom {
+      position: absolute;
+      bottom: -80px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 400px;
+      height: 320px;
+      background: radial-gradient(circle, rgba(220, 208, 255, 0.35) 0%, transparent 70%);
+      filter: blur(55px);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* App icon 3D elevation container */
+    .mascot-container {
+      background: linear-gradient(155deg, #ffffff 0%, #f4f3ff 50%, #e9e4fe 100%);
+      box-shadow: 
+        0 24px 48px -12px rgba(91, 66, 243, 0.28),
+        0 10px 24px -6px rgba(66, 29, 219, 0.16),
+        inset 0 1.5px 2px rgba(255, 255, 255, 0.95),
+        inset 0 -2px 4px rgba(91, 66, 243, 0.08);
+      position: relative;
+    }
+
+    /* Gentle floating motion for the robot avatar */
+    @keyframes subtle-float {
+      0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+      }
+      50% {
+        transform: translateY(-7px) rotate(1.2deg);
+      }
+    }
+
+    .floating-mascot {
+      animation: subtle-float 4.2s ease-in-out infinite;
+    }
+
+    /* Rotating and gently swaying orbital animation */
+    @keyframes sway-rotate-wrapper {
+      0% {
+        transform: translateX(-8px) rotate(-6deg);
+      }
+      50% {
+        transform: translateX(8px) rotate(6deg);
+      }
+      100% {
+        transform: translateX(-8px) rotate(-6deg);
+      }
+    }
+
+    @keyframes continuous-spin {
+      0% {
+        transform: rotate(0deg);
+      }
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    .pendulum-sway {
+      animation: sway-rotate-wrapper 5.4s ease-in-out infinite;
+    }
+
+    .orbital-spin {
+      animation: continuous-spin 3.6s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+    }
+
+    .orbital-spin-reverse {
+      animation: continuous-spin 5.8s linear infinite reverse;
+    }
+
+    /* Glow pulse on the center loader node */
+    @keyframes pulse-dot {
+      0%, 100% {
+        transform: scale(0.92);
+        opacity: 0.85;
+      }
+      50% {
+        transform: scale(1.12);
+        opacity: 1;
+        box-shadow: 0 0 16px rgba(91, 66, 243, 0.6);
+      }
+    }
+
+    .core-dot {
+      animation: pulse-dot 2.4s ease-in-out infinite;
+    }
+  </style>
+<!-- END: Custom Styles & Keyframes -->
+</head>
+<body class="min-h-screen flex items-center justify-center p-0 sm:p-4 overflow-x-hidden font-sans antialiased text-slate-800">
+<!-- BEGIN: Phone Canvas Shell -->
+<main class="relative w-full max-w-[393px] h-[852px] bg-[#f9f9ff] sm:rounded-[54px] shadow-2xl sm:border-[8px] sm:border-slate-850 overflow-hidden flex flex-col justify-between select-none">
+<!-- Ambient Background Blobs -->
+<div aria-hidden="true" class="glow-aura-top"></div>
+<div aria-hidden="true" class="glow-aura-center"></div>
+<div aria-hidden="true" class="glow-aura-bottom"></div>
+<!-- Soft organic wave illustration backdrop -->
+<svg aria-hidden="true" class="absolute inset-0 w-full h-full pointer-events-none z-[2] opacity-40" fill="none" viewbox="0 0 393 852" xmlns="http://www.w3.org/2000/svg">
+<path d="M-40 140 C 130 90, 220 280, 430 200 L 430 -30 L -40 -30 Z" fill="url(#wave-grad-1)" opacity="0.45"></path>
+<path d="M-60 520 C 70 460, 240 640, 450 550 L 450 890 L -60 890 Z" fill="url(#wave-grad-2)" opacity="0.4"></path>
+<defs>
+<lineargradient id="wave-grad-1" x1="0" x2="1" y1="0" y2="1">
+<stop offset="0%" stop-color="#CBB7F7"></stop>
+<stop offset="100%" stop-color="#EBE3FA"></stop>
+</lineargradient>
+<lineargradient id="wave-grad-2" x1="0" x2="1" y1="1" y2="0">
+<stop offset="0%" stop-color="#D9C7FA"></stop>
+<stop offset="100%" stop-color="#F2EEFC"></stop>
+</lineargradient>
+</defs>
+</svg>
+<!-- BEGIN: iOS Status Bar / Dynamic Island -->
+<header class="relative z-30 pt-3 px-7 flex items-center justify-between">
+<!-- Time Display -->
+<span class="text-[15px] font-semibold tracking-tight text-[#141b2b] pl-1">9:41</span>
+<!-- Dynamic Island Capsule -->
+<div class="w-[122px] h-[34px] bg-black rounded-full flex items-center justify-between px-3 -mt-0.5 shadow-sm">
+<div class="w-3 h-3 rounded-full bg-slate-900/80"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-[#161622] border border-slate-800"></div>
+</div>
+<!-- System Icons: Cellular, Wifi, Battery -->
+<div class="flex items-center space-x-1.5 text-[#141b2b]">
+<!-- Cellular Bars -->
+<svg class="w-4 h-3.5 fill-current" viewbox="0 0 17 12">
+<rect height="4" rx="0.6" width="2.5" x="0" y="8"></rect>
+<rect height="6.5" rx="0.6" width="2.5" x="4.5" y="5.5"></rect>
+<rect height="9" rx="0.6" width="2.5" x="9" y="3"></rect>
+<rect height="12" rx="0.6" width="2.5" x="13.5" y="0"></rect>
+</svg>
+<!-- Wifi -->
+<svg class="w-4 h-3.5 fill-current" viewbox="0 0 16 12">
+<path d="M8 9.7a1.4 1.4 0 100 2.8 1.4 1.4 0 000-2.8zm5.2-3.8A7.8 7.8 0 002.8 5.9l1.1 1.2a6.2 6.2 0 018.2 0l1.1-1.2zm2.6-2.6A11.3 11.3 0 00.2 3.3l1.1 1.2a9.7 9.7 0 0113.4 0l1.1-1.2z"></path>
+</svg>
+<!-- Battery Pill -->
+<div class="w-6 h-3 rounded-[4px] border border-[#141b2b] p-0.5 flex items-center relative ml-0.5">
+<div class="w-full h-full bg-[#141b2b] rounded-[2px]"></div>
+<div class="w-0.5 h-1.5 bg-[#141b2b] absolute -right-1 rounded-r-xs"></div>
+</div>
+</div>
+</header>
+<!-- END: iOS Status Bar / Dynamic Island -->
+<!-- BEGIN: Clean Minimal Mascot & Identity Core -->
+<section class="relative z-20 flex-1 flex flex-col items-center justify-center px-6 -mt-6">
+<!-- Mascot Container with 3D Friendly Robot SVG -->
+<div class="relative mb-6 floating-mascot" data-purpose="mascot-branding">
+<!-- Ambient radial glow under mascot -->
+<div class="absolute -inset-4 bg-gradient-to-tr from-[#5b42f3]/35 to-[#c6bfff]/40 rounded-[38px] blur-xl -z-10"></div>
+<!-- App Icon Outer Squircle -->
+<div class="mascot-container w-[124px] h-[124px] rounded-[34px] p-2.5 flex items-center justify-center border border-white/80">
+<!-- Cute Friendly 3D AI Bot Mascot -->
+<svg class="w-full h-full filter drop-shadow-md" fill="none" viewbox="0 0 108 108" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<!-- Antenna & Head Gradients -->
+<lineargradient gradientunits="userSpaceOnUse" id="antenna-grad" x1="54" x2="54" y1="8" y2="24">
+<stop offset="0%" stop-color="#7341dc"></stop>
+<stop offset="100%" stop-color="#5b42f3"></stop>
+</lineargradient>
+<lineargradient gradientunits="userSpaceOnUse" id="head-base" x1="24" x2="84" y1="20" y2="88">
+<stop offset="0%" stop-color="#ffffff"></stop>
+<stop offset="55%" stop-color="#f2f5fd"></stop>
+<stop offset="100%" stop-color="#dde4f8"></stop>
+</lineargradient>
+<lineargradient gradientunits="userSpaceOnUse" id="visor-grad" x1="30" x2="78" y1="36" y2="76">
+<stop offset="0%" stop-color="#141131"></stop>
+<stop offset="45%" stop-color="#231a4c"></stop>
+<stop offset="100%" stop-color="#3d2179"></stop>
+</lineargradient>
+<lineargradient gradientunits="userSpaceOnUse" id="ear-grad-l" x1="15" x2="25" y1="46" y2="68">
+<stop offset="0%" stop-color="#7856ff"></stop>
+<stop offset="100%" stop-color="#4e2cd9"></stop>
+</lineargradient>
+<lineargradient gradientunits="userSpaceOnUse" id="ear-grad-r" x1="83" x2="93" y1="46" y2="68">
+<stop offset="0%" stop-color="#7856ff"></stop>
+<stop offset="100%" stop-color="#4e2cd9"></stop>
+</lineargradient>
+<lineargradient id="eye-glow" x1="0" x2="1" y1="0" y2="1">
+<stop offset="0%" stop-color="#60e1ff"></stop>
+<stop offset="100%" stop-color="#26a2ff"></stop>
+</lineargradient>
+<filter filterunits="userSpaceOnUse" height="100" id="eye-blur" width="100" x="0" y="0">
+<fegaussianblur result="coloredBlur" stddeviation="1.5"></fegaussianblur>
+<femerge>
+<femergenode in="coloredBlur"></femergenode>
+<femergenode in="SourceGraphic"></femergenode>
+</femerge>
+</filter>
+</defs>
+<!-- Headphone Band -->
+<path d="M21 54 C 21 30, 87 30, 87 54" fill="none" opacity="0.9" stroke="#5b42f3" stroke-linecap="round" stroke-width="5"></path>
+<!-- Antenna Rod & Glowing Tip -->
+<rect fill="url(#antenna-grad)" height="10" rx="1.8" width="3.6" x="52.2" y="14"></rect>
+<circle cx="54" cy="12" fill="#5b42f3" r="5"></circle>
+<circle cx="54" cy="12" fill="#ffffff" opacity="0.9" r="2.2"></circle>
+<!-- Robot Head Body (Soft 3D Rounded Pebble Shape) -->
+<rect fill="url(#head-base)" height="54" rx="24" width="62" x="23" y="24"></rect>
+<!-- Soft specular reflection on forehead -->
+<path d="M36 27 C 46 25, 62 25, 72 27 C 64 30, 44 30, 36 27 Z" fill="#ffffff" opacity="0.8"></path>
+<!-- Headphone Earcups -->
+<rect fill="url(#ear-grad-l)" height="18" rx="4" width="8" x="17" y="44"></rect>
+<rect fill="url(#ear-grad-r)" height="18" rx="4" width="8" x="83" y="44"></rect>
+<circle cx="21" cy="53" fill="#ffffff" opacity="0.75" r="2"></circle>
+<circle cx="87" cy="53" fill="#ffffff" opacity="0.75" r="2"></circle>
+<!-- Digital Visor Screen -->
+<rect fill="url(#visor-grad)" height="34" rx="14" width="50" x="29" y="34"></rect>
+<!-- Happy Glowing Eyes (Expressive Friendly Arcs / Pills) -->
+<g filter="url(#eye-blur)">
+<!-- Left Eye -->
+<ellipse cx="43" cy="49" fill="url(#eye-glow)" rx="4.2" ry="5.8"></ellipse>
+<circle cx="44.5" cy="47" fill="#ffffff" r="1.5"></circle>
+<!-- Right Eye -->
+<ellipse cx="65" cy="49" fill="url(#eye-glow)" rx="4.2" ry="5.8"></ellipse>
+<circle cx="66.5" cy="47" fill="#ffffff" r="1.5"></circle>
+</g>
+<!-- Cute Rosy Cheek Accents -->
+<circle cx="36" cy="57" fill="#ff76a5" opacity="0.6" r="2.5"></circle>
+<circle cx="72" cy="57" fill="#ff76a5" opacity="0.6" r="2.5"></circle>
+<!-- Friendly Gentle Smile Arc -->
+<path d="M49 57.5 Q 54 62.5 59 57.5" fill="none" stroke="#60e1ff" stroke-linecap="round" stroke-width="2.2"></path>
+<!-- Torso / Collar Hints Below -->
+<path d="M37 77 C 45 81, 63 81, 71 77 C 73 85, 35 85, 37 77 Z" fill="#5b42f3" opacity="0.2"></path>
+<rect fill="#5b42f3" height="6" rx="3" width="20" x="44" y="77"></rect>
+<circle cx="54" cy="80" fill="#ffffff" opacity="0.9" r="1.5"></circle>
+</svg>
+</div>
+</div>
+<!-- App Branding Titles -->
+<div class="text-center mb-8" data-purpose="app-branding-text">
+<h1 class="text-[32px] font-extrabold text-[#141b2b] tracking-tight font-sans leading-none mb-2">
+          AI Chatbot Ask
+        </h1>
+<p class="text-[12px] font-semibold tracking-wider text-[#64748b] uppercase flex items-center justify-center gap-2">
+<span>ChatGPT-4o</span>
+<span class="w-1.5 h-1.5 rounded-full bg-[#5b42f3]/50"></span>
+<span>Your Intelligent Assistant</span>
+</p>
+</div>
+<!-- Minimal Elegant Rotating & Swaying Pendulum Animation -->
+<div class="pendulum-sway flex flex-col items-center justify-center" data-purpose="elegant-loader">
+<div class="relative w-14 h-14 flex items-center justify-center">
+<!-- Outer orbital rotating ring with glowing dots -->
+<div class="orbital-spin absolute inset-0 rounded-full flex items-center justify-center">
+<!-- Orbit Ring Track -->
+<div class="absolute inset-0 rounded-full border-[1.5px] border-[#5b42f3]/20"></div>
+<!-- Orbiting Particle Top -->
+<div class="absolute -top-1 w-2.5 h-2.5 rounded-full bg-gradient-to-tr from-[#5b42f3] to-[#8c74fd] shadow-[0_0_8px_#5b42f3]"></div>
+<!-- Counter Particle Bottom -->
+<div class="absolute -bottom-1 w-1.5 h-1.5 rounded-full bg-[#a78bfa] shadow-[0_0_6px_#a78bfa]"></div>
+</div>
+<!-- Counter-rotating inner sparkle ring -->
+<div class="orbital-spin-reverse absolute inset-2 rounded-full border border-dashed border-[#5b42f3]/30"></div>
+<!-- Central Pulsing Core -->
+<div class="core-dot w-3.5 h-3.5 rounded-full bg-gradient-to-br from-[#7341dc] to-[#5b42f3] shadow-md flex items-center justify-center">
+<div class="w-1.5 h-1.5 rounded-full bg-white"></div>
+</div>
+</div>
+<!-- Hypnotic minimal status indicator -->
+<span class="mt-4 text-[13px] font-medium text-[#787587] tracking-tight">
+          Connecting...
+        </span>
+</div>
+</section>
+<!-- END: Clean Minimal Mascot & Identity Core -->
+<!-- BEGIN: Clean Apple iOS Launch Screen Footer -->
+<footer class="relative z-20 pb-5 px-6 flex flex-col items-center select-none">
+<!-- Subtle lumina engine copyright -->
+<p class="text-[11px] font-semibold tracking-[0.14em] uppercase text-[#94a3b8] mb-4">
+        Lumina AI Engine
+      </p>
+<!-- Native iOS Home Indicator Pill -->
+<div class="w-[134px] h-[5px] bg-[#141b2b]/75 rounded-full mx-auto"></div>
+</footer>
+<!-- END: Clean Apple iOS Launch Screen Footer -->
+</main>
+<!-- END: Phone Canvas Shell -->
+</body></html>

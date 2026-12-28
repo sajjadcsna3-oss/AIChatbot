@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/>
+<title>Configure Your Tools - AI Chatbot</title>
+<!-- Tailwind CSS v3 with plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#F5F3FF',
+              100: '#EDE9FE',
+              200: '#DDD6FE',
+              500: '#6366F1',
+              600: '#5243E8',
+              700: '#4338CA',
+              DEFAULT: '#5243E8'
+            }
+          },
+          fontFamily: {
+            sans: ['-apple-system', 'BlinkMacSystemFont', '"SF Pro Text"', '"SF Pro Display"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+<style data-purpose="base-page-styles">
+    body {
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+    /* iOS Custom dynamic wavy background matching reference soft lavender waves */
+    .bg-lavender-mesh {
+      background: radial-gradient(circle at 100% 0%, #EDE9FE 0%, transparent 50%),
+                  radial-gradient(circle at 0% 100%, #E0E7FF 0%, transparent 40%),
+                  linear-gradient(180deg, #F8FAFC 0%, #F1F4FD 100%);
+    }
+  </style>
+<style data-purpose="switch-controls">
+    /* iOS-accurate Toggle Switch styling */
+    .ios-switch {
+      position: relative;
+      display: inline-block;
+      width: 50px;
+      height: 30px;
+      flex-shrink: 0;
+    }
+    .ios-switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+    .ios-slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: #E2E8F0;
+      transition: all 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+      border-radius: 30px;
+    }
+    .ios-slider:before {
+      position: absolute;
+      content: "";
+      height: 26px;
+      width: 26px;
+      left: 2px;
+      bottom: 2px;
+      background-color: #FFFFFF;
+      transition: all 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+      border-radius: 50%;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.16);
+    }
+    .ios-switch input:checked + .ios-slider {
+      background-color: #5243E8;
+    }
+    .ios-switch input:checked + .ios-slider:before {
+      transform: translateX(20px);
+    }
+  </style>
+</head>
+<body class="bg-slate-900 min-h-screen flex items-center justify-center p-0 sm:p-4 font-sans antialiased text-slate-800">
+<!-- BEGIN: PhoneShellContainer -->
+<!-- iPhone 15 Pro form-factor simulation container -->
+<main class="w-full max-w-[412px] h-[890px] max-h-screen bg-lavender-mesh relative overflow-hidden flex flex-col justify-between shadow-2xl sm:rounded-[48px] border-slate-700/20 sm:border-[8px]">
+<!-- BEGIN: iOSStatusBar -->
+<header class="pt-3 px-7 flex justify-between items-center z-20 shrink-0">
+<span class="text-sm font-semibold tracking-tight text-slate-900">9:41</span>
+<!-- Dynamic Island Pill outline placeholder on modern iOS -->
+<div class="w-24 h-4 bg-black rounded-full mx-auto -mt-1 hidden sm:block opacity-90"></div>
+<div class="flex items-center space-x-1.5 text-slate-900">
+<!-- Cellular Signal Icon -->
+<svg class="w-3.5 h-3.5 fill-current" viewbox="0 0 24 24">
+<path d="M12 3c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L12 22l7.03-4.39C20.26 16.07 21 14.12 21 12c0-4.97-4.03-9-9-9z" opacity="0"></path>
+<rect height="5" rx="0.5" width="3" x="2" y="16"></rect>
+<rect height="9" rx="0.5" width="3" x="7" y="12"></rect>
+<rect height="13" rx="0.5" width="3" x="12" y="8"></rect>
+<rect height="17" rx="0.5" width="3" x="17" y="4"></rect>
+</svg>
+<!-- Wifi Icon -->
+<svg class="w-3.5 h-3.5 fill-current" viewbox="0 0 24 24">
+<path d="M12 4C7.31 4 3.07 5.9 0 8.98L12 21 24 8.98C20.93 5.9 16.69 4 12 4zm0 3.5c3.5 0 6.69 1.4 9.02 3.68L12 19.3 2.98 11.18C5.31 8.9 8.5 7.5 12 7.5z"></path>
+</svg>
+<!-- Battery Icon -->
+<div class="w-5 h-2.5 border border-slate-900 rounded-[3px] p-0.5 flex items-center">
+<div class="h-full w-full bg-slate-900 rounded-px"></div>
+</div>
+</div>
+</header>
+<!-- END: iOSStatusBar -->
+<!-- BEGIN: TopNavigation -->
+<nav aria-label="Onboarding Progress Navigation" class="px-5 pt-3 pb-1 flex items-center justify-between shrink-0">
+<!-- Back Arrow -->
+<button aria-label="Go Back" class="w-9 h-9 flex items-center justify-center rounded-full bg-white/80 backdrop-blur shadow-sm active:scale-95 transition text-slate-700" type="button">
+<svg class="w-5 h-5 stroke-[2.2]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M15.75 19.5L8.25 12l7.5-7.5" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+<!-- Segmented Step Indicators (3 of 4 active) -->
+<div class="flex flex-col items-center">
+<span class="text-[11px] font-bold tracking-wider text-slate-400 uppercase mb-1.5">Step 3 of 4</span>
+<div aria-valuemax="4" aria-valuemin="1" aria-valuenow="3" class="flex items-center space-x-1.5" role="progressbar">
+<div class="w-7 h-1.5 rounded-full bg-brand-600"></div>
+<div class="w-7 h-1.5 rounded-full bg-brand-600"></div>
+<div class="w-7 h-1.5 rounded-full bg-brand-600"></div>
+<div class="w-7 h-1.5 rounded-full bg-slate-200"></div>
+</div>
+</div>
+<!-- Skip Action Button -->
+<button class="text-sm font-semibold text-brand-600 hover:text-brand-700 px-2 py-1 active:opacity-60 transition" type="button">
+        Skip
+      </button>
+</nav>
+<!-- END: TopNavigation -->
+<!-- BEGIN: ScrollableContent -->
+<div class="flex-1 overflow-y-auto px-5 pt-3 pb-4 space-y-4">
+<!-- BEGIN: SectionHeader -->
+<section class="space-y-2" data-purpose="intro-header">
+<!-- Lavender icon badge -->
+<div class="w-13 h-13 inline-flex p-3 rounded-2xl bg-indigo-100 text-brand-600 shadow-sm border border-indigo-200/50 mb-1">
+<svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24">
+<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+</svg>
+</div>
+<h1 class="text-2xl font-bold tracking-tight text-slate-900 leading-tight">Choose your tools</h1>
+<p class="text-xs sm:text-sm text-slate-500 font-normal leading-relaxed">
+          These tools will appear in your mobile navigation and Tools hub.
+        </p>
+</section>
+<!-- END: SectionHeader -->
+<!-- BEGIN: ToolSelectionGroup -->
+<!-- Inset grouped cards layout inspired by reference visual style -->
+<div class="space-y-2.5" data-purpose="tool-items-container">
+<!-- Tool Item 1: Coin Scanner -->
+<article class="bg-white/90 backdrop-blur-md p-3.5 rounded-2xl border border-white/60 shadow-[0_2px_8px_rgba(99,102,241,0.06)] flex items-center justify-between transition active:bg-white">
+<div class="flex items-center space-x-3.5">
+<!-- Icon Badge (Gold) -->
+<div class="w-11 h-11 rounded-xl bg-amber-50 border border-amber-100 flex items-center justify-center shrink-0">
+<svg class="w-6 h-6 text-amber-500" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="8"></circle>
+<path d="M9.5 9.5c.5-1 1.5-1.5 2.5-1.5 1.5 0 2.5 1 2.5 2s-1 1.5-2.5 2v1m0 3v.01" stroke-linecap="round"></path>
+</svg>
+</div>
+<div>
+<h2 class="text-sm font-semibold text-slate-800 leading-tight">Coin Scanner</h2>
+<p class="text-xs text-slate-500 mt-0.5">Identify coins &amp; estimated values</p>
+</div>
+</div>
+<!-- Toggle Switch -->
+<label aria-label="Toggle Coin Scanner" class="ios-switch">
+<input checked="" type="checkbox"/>
+<span class="ios-slider"></span>
+</label>
+</article>
+<!-- Tool Item 2: PDF Scanner -->
+<article class="bg-white/90 backdrop-blur-md p-3.5 rounded-2xl border border-white/60 shadow-[0_2px_8px_rgba(99,102,241,0.06)] flex items-center justify-between transition active:bg-white">
+<div class="flex items-center space-x-3.5">
+<!-- Icon Badge (Red) -->
+<div class="w-11 h-11 rounded-xl bg-rose-50 border border-rose-100 flex items-center justify-center shrink-0">
+<span class="text-[10px] font-black tracking-tighter bg-rose-500 text-white px-1.5 py-1 rounded">PDF</span>
+</div>
+<div>
+<h2 class="text-sm font-semibold text-slate-800 leading-tight">PDF Scanner</h2>
+<p class="text-xs text-slate-500 mt-0.5">Summary and question answering</p>
+</div>
+</div>
+<!-- Toggle Switch -->
+<label aria-label="Toggle PDF Scanner" class="ios-switch">
+<input checked="" type="checkbox"/>
+<span class="ios-slider"></span>
+</label>
+</article>
+<!-- Tool Item 3: Summarizer -->
+<article class="bg-white/90 backdrop-blur-md p-3.5 rounded-2xl border border-white/60 shadow-[0_2px_8px_rgba(99,102,241,0.06)] flex items-center justify-between transition active:bg-white">
+<div class="flex items-center space-x-3.5">
+<!-- Icon Badge (Blue Sparkle) -->
+<div class="w-11 h-11 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center shrink-0">
+<svg class="w-6 h-6 text-blue-500" fill="currentColor" viewbox="0 0 24 24">
+<path d="M12 2L14.2 8.3L20.5 10.5L14.2 12.7L12 19L9.8 12.7L3.5 10.5L9.8 8.3L12 2ZM19 18L17.9 14.9L14.8 13.8L17.9 12.7L19 9.6L20.1 12.7L23.2 13.8L20.1 14.9L19 18Z"></path>
+</svg>
+</div>
+<div>
+<h2 class="text-sm font-semibold text-slate-800 leading-tight">Summarizer</h2>
+<p class="text-xs text-slate-500 mt-0.5">Key insights from long articles</p>
+</div>
+</div>
+<!-- Toggle Switch -->
+<label aria-label="Toggle Summarizer" class="ios-switch">
+<input checked="" type="checkbox"/>
+<span class="ios-slider"></span>
+</label>
+</article>
+<!-- Tool Item 4: Translator -->
+<article class="bg-white/90 backdrop-blur-md p-3.5 rounded-2xl border border-white/60 shadow-[0_2px_8px_rgba(99,102,241,0.06)] flex items-center justify-between transition active:bg-white">
+<div class="flex items-center space-x-3.5">
+<!-- Icon Badge (Indigo Globe) -->
+<div class="w-11 h-11 rounded-xl bg-indigo-50 border border-indigo-100 flex items-center justify-center shrink-0">
+<svg class="w-6 h-6 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<circle cx="12" cy="12" r="10"></circle>
+<line x1="2" x2="22" y1="12" y2="12"></line>
+<path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+</svg>
+</div>
+<div>
+<h2 class="text-sm font-semibold text-slate-800 leading-tight">Translator</h2>
+<p class="text-xs text-slate-500 mt-0.5">Multilingual AI translation</p>
+</div>
+</div>
+<!-- Toggle Switch -->
+<label aria-label="Toggle Translator" class="ios-switch">
+<input checked="" type="checkbox"/>
+<span class="ios-slider"></span>
+</label>
+</article>
+<!-- Tool Item 5: Voice Assistant -->
+<article class="bg-white/90 backdrop-blur-md p-3.5 rounded-2xl border border-white/60 shadow-[0_2px_8px_rgba(99,102,241,0.06)] flex items-center justify-between transition active:bg-white">
+<div class="flex items-center space-x-3.5">
+<!-- Icon Badge (Violet Mic) -->
+<div class="w-11 h-11 rounded-xl bg-purple-50 border border-purple-100 flex items-center justify-center shrink-0">
+<svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24">
+<path d="M12 18.75a6 6 0 0 0 6-6v-1.5m-6 7.5a6 6 0 0 1-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3z" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</div>
+<div>
+<h2 class="text-sm font-semibold text-slate-800 leading-tight">Voice Assistant</h2>
+<p class="text-xs text-slate-500 mt-0.5">Hands-free audio conversations</p>
+</div>
+</div>
+<!-- Toggle Switch -->
+<label aria-label="Toggle Voice Assistant" class="ios-switch">
+<input checked="" type="checkbox"/>
+<span class="ios-slider"></span>
+</label>
+</article>
+</div>
+<!-- END: ToolSelectionGroup -->
+<!-- BEGIN: HelperNoteCard -->
+<aside class="rounded-xl p-3 bg-indigo-50/70 border border-indigo-100/60 flex items-center space-x-2.5" data-purpose="user-hint">
+<svg class="w-4 h-4 text-brand-600 shrink-0" fill="currentColor" viewbox="0 0 20 20">
+<path clip-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" fill-rule="evenodd"></path>
+</svg>
+<p class="text-[11px] leading-tight text-slate-600">
+          You can customize or reorder these utilities anytime in Settings.
+        </p>
+</aside>
+<!-- END: HelperNoteCard -->
+</div>
+<!-- END: ScrollableContent -->
+<!-- BEGIN: BottomPinnedAction -->
+<!-- Sticky footer container with safe home bar area -->
+<footer class="p-5 pt-3 pb-6 bg-gradient-to-t from-white/95 via-white/80 to-transparent backdrop-blur-sm shrink-0 flex flex-col items-center">
+<!-- Full-Width Continue CTA Button matching primary brand style -->
+<button class="w-full h-13 py-3.5 px-6 rounded-2xl bg-[#5243E8] hover:bg-[#4338CA] active:scale-[0.98] text-white font-semibold text-base shadow-[0_8px_20px_rgba(82,67,232,0.35)] flex items-center justify-center space-x-2 transition duration-200" id="continue-button" type="button">
+<span>Continue</span>
+<svg class="w-5 h-5 stroke-[2.2]" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+<path d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+</button>
+<!-- iOS Home Indicator bar -->
+<div class="w-32 h-1 bg-slate-400/60 rounded-full mt-5"></div>
+</footer>
+<!-- END: BottomPinnedAction -->
+</main>
+<!-- END: PhoneShellContainer -->
+<!-- BEGIN: InteractiveHandlers -->
+<script data-purpose="toggle-feedback">
+    document.addEventListener('DOMContentLoaded', () => {
+      const continueBtn = document.getElementById('continue-button');
+      if (continueBtn) {
+        continueBtn.addEventListener('click', () => {
+          continueBtn.classList.add('opacity-90');
+          setTimeout(() => {
+            continueBtn.classList.remove('opacity-90');
+          }, 150);
+        });
+      }
+    });
+  </script>
+<!-- END: InteractiveHandlers -->
+</body></html>
